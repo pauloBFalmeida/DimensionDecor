@@ -1,9 +1,6 @@
 extends Node
 
-var main : Main :
-	set(_main):
-		main = _main
-		curr_scene = main
+var main : Main
 
 var curr_scene : Node
 
@@ -25,7 +22,7 @@ func change_scene(scene : Scene) -> void:
 	await get_tree().process_frame
 	# start the new scene
 	var new_scene : Node = load(scenes[scene]).instantiate()
-	add_child(new_scene)
+	main.add_child(new_scene)
 	curr_scene = new_scene
 	# wait until the new scene is displayed, and hide the loading
 	await get_tree().process_frame
