@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b7xek244sp8ja"]
+
+[ext_resource type="PackedScene" uid="uid://b7m6dc5taum0h" path="res://content/characters/barbarian.tscn" id="1_4m2od"]
+[ext_resource type="Script" uid="uid://b8wuu6rfk31y2" path="res://scenes/game/player/player.gd" id="1_t5cse"]
+[ext_resource type="Script" uid="uid://drg7qswdo8242" path="res://scenes/game/player/player_camera.gd" id="3_abehh"]
+[ext_resource type="Script" uid="uid://di3bvgos2jn4m" path="res://scenes/game/player/movement.gd" id="3_bkoau"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4m2od"]
+radius = 0.4008789
+height = 2.371582
+
+[node name="Player" type="CharacterBody3D" unique_id=633309979]
+collision_layer = 511
+script = ExtResource("1_t5cse")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=225181056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.185791, 0)
+shape = SubResource("CapsuleShape3D_4m2od")
+
+[node name="Barbarian" parent="." unique_id=1959387002 instance=ExtResource("1_4m2od")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+visible = false
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=621048175 node_paths=PackedStringArray("body")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+script = ExtResource("3_abehh")
+body = NodePath("..")
+
+[node name="Movement" type="Node" parent="." unique_id=541901123]
+script = ExtResource("3_bkoau")

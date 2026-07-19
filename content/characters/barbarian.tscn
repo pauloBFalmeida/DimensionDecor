@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://b7m6dc5taum0h"]
+
+[ext_resource type="PackedScene" uid="uid://c6e3e50jg65jh" path="res://assets/characters/Barbarian.glb" id="1_g21xm"]
+
+[node name="Barbarian" unique_id=1959387002 instance=ExtResource("1_g21xm")]
