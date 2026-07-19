@@ -25,6 +25,7 @@ visible = false
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=621048175 node_paths=PackedStringArray("body")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+cull_mask = 1023
 fov = 60.0
 script = ExtResource("3_abehh")
 body = NodePath("..")
@@ -33,11 +34,8 @@ body = NodePath("..")
 target_position = Vector3(0, 0, -5)
 collision_mask = 4336
 
-[node name="GrabPoint" type="Node3D" parent="Camera3D" unique_id=186023753]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6311555, -0.4944262, -0.87391055)
-
-[node name="RemoteTransformHolding" type="RemoteTransform3D" parent="Camera3D/GrabPoint" unique_id=2128717373]
-unique_name_in_owner = true
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="Camera3D" unique_id=155138154]
+remote_path = NodePath("../../Control/SubViewportContainer/SubViewport/Camera3D")
 
 [node name="Movement" type="Node" parent="." unique_id=541901123]
 script = ExtResource("3_bkoau")
@@ -68,3 +66,44 @@ mouse_filter = 2
 
 [node name="Sprite2DCrosshair" type="Sprite2D" parent="HUD/Middle" unique_id=915478322]
 texture = ExtResource("5_prej5")
+
+[node name="Control" type="Control" parent="." unique_id=360707903]
+z_index = -10
+z_as_relative = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Control" unique_id=689087867]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SubViewport" type="SubViewport" parent="Control/SubViewportContainer" unique_id=1371892880]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="Control/SubViewportContainer/SubViewport" unique_id=1694650754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+cull_mask = 4096
+fov = 30.0
+
+[node name="GrabPoint" type="Node3D" parent="Control/SubViewportContainer/SubViewport/Camera3D" unique_id=186023753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4875493, -0.3666101, -1.3754869)
+
+[node name="RemoteTransformHolding" type="RemoteTransform3D" parent="Control/SubViewportContainer/SubViewport/Camera3D/GrabPoint" unique_id=2128717373]
+unique_name_in_owner = true
+
+[node name="DropPoint" type="Node3D" parent="Control/SubViewportContainer/SubViewport/Camera3D" unique_id=492723891]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21963322, -0.29370952, -0.3162048)

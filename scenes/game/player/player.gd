@@ -7,6 +7,7 @@ extends CharacterBody3D
 @export var ray_cast_use_tool_lenght : float = 5.0
 
 @onready var remote_transform_holding: RemoteTransform3D = $%RemoteTransformHolding
+@onready var drop_point: Node3D = %DropPoint
 
 
 func _ready() -> void:
@@ -44,8 +45,10 @@ func grab_tool(tool: GameTool) -> void:
 func drop_tool() -> void:
 	if not curr_holding_tool: return
 	
-	curr_holding_tool.drop()
-	curr_holding_tool = null
-	
 	remote_transform_holding.remote_path = ""
 	remote_transform_holding.force_update_transform()
+	
+	curr_holding_tool.drop()
+	curr_holding_tool.global_position = drop_point.global_position
+		
+	curr_holding_tool = null
