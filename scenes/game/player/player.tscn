@@ -4,16 +4,16 @@
 [ext_resource type="Script" uid="uid://b8wuu6rfk31y2" path="res://scenes/game/player/player.gd" id="1_t5cse"]
 [ext_resource type="Script" uid="uid://drg7qswdo8242" path="res://scenes/game/player/player_camera.gd" id="3_abehh"]
 [ext_resource type="Script" uid="uid://di3bvgos2jn4m" path="res://scenes/game/player/movement.gd" id="3_bkoau"]
+[ext_resource type="Texture2D" uid="uid://t3ojppb7cdsp" path="res://assets/UI/crosshair/crosshair030.png" id="5_prej5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4m2od"]
 radius = 0.203125
 height = 1.2
 
-[node name="Player" type="CharacterBody3D" unique_id=633309979 node_paths=PackedStringArray("grab_point")]
+[node name="Player" type="CharacterBody3D" unique_id=633309979]
 collision_layer = 257
 collision_mask = 510
 script = ExtResource("1_t5cse")
-grab_point = NodePath("GrabPoint")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=225181056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
@@ -29,8 +29,42 @@ fov = 60.0
 script = ExtResource("3_abehh")
 body = NodePath("..")
 
+[node name="RayCastAim" type="RayCast3D" parent="Camera3D" unique_id=763756502]
+target_position = Vector3(0, 0, -5)
+collision_mask = 4336
+
+[node name="GrabPoint" type="Node3D" parent="Camera3D" unique_id=186023753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6311555, -0.4944262, -0.87391055)
+
+[node name="RemoteTransformHolding" type="RemoteTransform3D" parent="Camera3D/GrabPoint" unique_id=2128717373]
+unique_name_in_owner = true
+
 [node name="Movement" type="Node" parent="." unique_id=541901123]
 script = ExtResource("3_bkoau")
 
-[node name="GrabPoint" type="Node3D" parent="." unique_id=186023753]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6311555, 0.30557382, -0.87391055)
+[node name="HUD" type="Control" parent="." unique_id=310675117]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Middle" type="Control" parent="HUD" unique_id=1801922840]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Sprite2DCrosshair" type="Sprite2D" parent="HUD/Middle" unique_id=915478322]
+texture = ExtResource("5_prej5")
