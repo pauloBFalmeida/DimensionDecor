@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://dnyrhso4gbhgl"]
 
 [ext_resource type="Script" uid="uid://db37ukhioni0t" path="res://scenes/game/game.gd" id="1_sul5r"]
+[ext_resource type="PackedScene" uid="uid://b7xek244sp8ja" path="res://scenes/game/player/player.tscn" id="2_0sr1o"]
+[ext_resource type="PackedScene" uid="uid://ckl55iyo4fhve" path="res://scenes/game/maps/map_test.tscn" id="3_kelw5"]
 
 [node name="Game" type="Node3D" unique_id=925459574]
 script = ExtResource("1_sul5r")
 
 [node name="Control" type="Control" parent="." unique_id=525077161]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,5 +30,10 @@ offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Back to Menu"
+
+[node name="Player" parent="." unique_id=633309979 instance=ExtResource("2_0sr1o")]
+
+[node name="MapTest" parent="." unique_id=851908584 instance=ExtResource("3_kelw5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 
 [connection signal="pressed" from="Control/Button" to="." method="_on_button_pressed"]
