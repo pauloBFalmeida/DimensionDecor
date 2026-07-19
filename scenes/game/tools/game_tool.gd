@@ -1,3 +1,4 @@
+@abstract
 class_name GameTool
 extends RigidBody3D
 
@@ -28,3 +29,6 @@ func drop() -> void:
 	torque = torque.normalized() * drop_rotation_force
 	
 	apply_torque_impulse(torque)
+
+@abstract
+func use(item: Node3D, delta: float) -> void

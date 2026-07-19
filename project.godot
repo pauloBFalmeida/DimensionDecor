@@ -132,9 +132,9 @@ Drop={
 3d_physics/layer_2="Ground"
 3d_physics/layer_3="Map Limits"
 3d_physics/layer_4="Walls"
-3d_physics/layer_5="Scenary"
 3d_physics/layer_9="Player"
 3d_physics/layer_13="Tools"
+3d_physics/layer_16="Item"
 
 [physics]
 

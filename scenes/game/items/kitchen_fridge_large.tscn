@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://blrr87umxjv6c"]
+
+[ext_resource type="PackedScene" uid="uid://b0l2tajk6irhb" path="res://assets/furniture/kenney_furniture_kit/kitchenFridgeLarge.glb" id="1_us101"]
+[ext_resource type="Material" uid="uid://d0l2cjld11gom" path="res://shaders/hologram_mat.tres" id="2_5vs6d"]
+
+[node name="kitchenFridgeLarge" unique_id=2053610087 instance=ExtResource("1_us101")]
+
+[node name="kitchenFridgeLarge(Clone)" parent="." index="0" unique_id=89414914]
+surface_material_override/0 = ExtResource("2_5vs6d")
+
+[node name="doorLeft" parent="kitchenFridgeLarge(Clone)" index="0" unique_id=1715276191]
+surface_material_override/0 = ExtResource("2_5vs6d")
+surface_material_override/1 = ExtResource("2_5vs6d")
+
+[node name="doorRight" parent="kitchenFridgeLarge(Clone)" index="1" unique_id=950360899]
+surface_material_override/0 = ExtResource("2_5vs6d")
+surface_material_override/1 = ExtResource("2_5vs6d")

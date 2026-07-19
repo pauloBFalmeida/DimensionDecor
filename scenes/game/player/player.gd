@@ -9,27 +9,35 @@ extends CharacterBody3D
 @onready var remote_transform_holding: RemoteTransform3D = $%RemoteTransformHolding
 @onready var drop_point: Node3D = %DropPoint
 
+var curr_holding_tool: GameTool
 
 func _ready() -> void:
 	camera_3d.current = true
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("Action"):
-		_process_action()
+	if Input.is_action_pressed("Action"):
+		_process_action(delta)
 	if Input.is_action_just_pressed("Drop"):
 		drop_tool()
 
 
-func _process_action() -> void:
-	ray_cast_aim.target_position = Vector3.FORWARD * ray_cast_grab_tool_lenght
+func _process_action(delta: float) -> void:
+	# ray cast size
+	if curr_holding_tool:
+		ray_cast_aim.target_position = Vector3.FORWARD * ray_cast_use_tool_lenght
+	else:
+		ray_cast_aim.target_position = Vector3.FORWARD * ray_cast_grab_tool_lenght
+	# find the collision obj
 	ray_cast_aim.force_raycast_update()
 	if ray_cast_aim.is_colliding():
 		var obj := ray_cast_aim.get_collider()
 		print(obj)
 		if obj is GameTool:
 			grab_tool(obj)
+		if obj is Item and curr_holding_tool:
+			curr_holding_tool.use(obj, delta)
+		
 
-var curr_holding_tool: GameTool
 
 func grab_tool(tool: GameTool) -> void:
 	# if its already holding, drop that 

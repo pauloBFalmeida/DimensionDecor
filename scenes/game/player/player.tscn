@@ -12,8 +12,10 @@ height = 1.2
 
 [node name="Player" type="CharacterBody3D" unique_id=633309979]
 collision_layer = 257
-collision_mask = 510
+collision_mask = 61438
 script = ExtResource("1_t5cse")
+ray_cast_grab_tool_lenght = null
+ray_cast_use_tool_lenght = null
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=225181056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
@@ -32,7 +34,7 @@ body = NodePath("..")
 
 [node name="RayCastAim" type="RayCast3D" parent="Camera3D" unique_id=763756502]
 target_position = Vector3(0, 0, -5)
-collision_mask = 4336
+collision_mask = 36864
 
 [node name="RemoteTransform3D" type="RemoteTransform3D" parent="Camera3D" unique_id=155138154]
 remote_path = NodePath("../../Control/SubViewportContainer/SubViewport/Camera3D")

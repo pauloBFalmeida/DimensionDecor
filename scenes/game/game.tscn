@@ -4,10 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://b7xek244sp8ja" path="res://scenes/game/player/player.tscn" id="2_0sr1o"]
 [ext_resource type="PackedScene" uid="uid://ckl55iyo4fhve" path="res://scenes/game/maps/map_test.tscn" id="3_kelw5"]
 [ext_resource type="PackedScene" uid="uid://c62t6e1f60est" path="res://assets/furniture/kenney_furniture_kit/kitchenBar.glb" id="4_lfrn8"]
-[ext_resource type="PackedScene" uid="uid://b0l2tajk6irhb" path="res://assets/furniture/kenney_furniture_kit/kitchenFridgeLarge.glb" id="5_5i0tg"]
 [ext_resource type="PackedScene" uid="uid://dr05fkbvoel1x" path="res://scenes/game/tools/grow_tool.tscn" id="6_5i0tg"]
 [ext_resource type="PackedScene" uid="uid://c1ed8jl11seix" path="res://scenes/game/tools/measure_tool.tscn" id="7_2a8rs"]
 [ext_resource type="PackedScene" uid="uid://booy3208k8s0w" path="res://scenes/game/tools/move_tool.tscn" id="8_4j704"]
+[ext_resource type="PackedScene" uid="uid://bo6wcoapv0r3k" path="res://scenes/game/items/FridgeLarge.tscn" id="9_2a8rs"]
 [ext_resource type="PackedScene" uid="uid://cytojiiea712v" path="res://scenes/game/tools/shrink_tool.tscn" id="9_kp23o"]
 
 [node name="Game" type="Node3D" unique_id=925459574]
@@ -45,9 +45,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 [node name="kitchenBar" parent="." unique_id=944955285 instance=ExtResource("4_lfrn8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 
-[node name="kitchenFridgeLarge" parent="." unique_id=1346750681 instance=ExtResource("5_5i0tg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
-
 [node name="GrowTool" parent="." unique_id=234688123 instance=ExtResource("6_5i0tg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.706718, 0.6635343, -1)
 
@@ -59,5 +56,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0070977, 0.69121456, -0.542
 
 [node name="ShrinkTool" parent="." unique_id=665458944 instance=ExtResource("9_kp23o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7260115, 0.69121456, -0.5429256)
+
+[node name="FridgeLarge" parent="." unique_id=1544486163 instance=ExtResource("9_2a8rs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9715892, 1.0457533e-18, -0.8625612)
 
 [connection signal="pressed" from="Control/Button" to="." method="_on_button_pressed"]
