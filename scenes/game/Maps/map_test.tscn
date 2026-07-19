@@ -1,12 +1,38 @@
 [gd_scene format=3 uid="uid://ckl55iyo4fhve"]
 
+[ext_resource type="PackedScene" uid="uid://h8knuuv2of08" path="res://content/scenarios/floor.tscn" id="1_m6fhq"]
 [ext_resource type="PackedScene" uid="uid://dc5yss6tuhlmk" path="res://content/scenarios/wall.tscn" id="1_vfxcp"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_x11mj"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_m6fhq"]
+sky_material = SubResource("ProceduralSkyMaterial_x11mj")
+
+[sub_resource type="Environment" id="Environment_wcks6"]
+background_mode = 2
+sky = SubResource("Sky_m6fhq")
+glow_enabled = true
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_smq05"]
 
 [node name="MapTest" type="Node3D" unique_id=851908584]
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2066727155]
+environment = SubResource("Environment_wcks6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1016792098]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
 [node name="Ground" type="StaticBody3D" parent="." unique_id=558564191]
+collision_layer = 3
+
+[node name="floor" parent="Ground" unique_id=1083416672 instance=ExtResource("1_m6fhq")]
+
+[node name="floor2" parent="Ground" unique_id=2019293033 instance=ExtResource("1_m6fhq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.05, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1532960335]
 shape = SubResource("WorldBoundaryShape3D_smq05")
