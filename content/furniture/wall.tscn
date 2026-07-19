@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dc5yss6tuhlmk"]
+
+[ext_resource type="PackedScene" uid="uid://b2xgm8u0jqmbv" path="res://assets/furniture/kenney_furniture_kit/wall.glb" id="1_3bf72"]
+[ext_resource type="Script" uid="uid://cyd0u67lwymhi" path="res://content/furniture/wall.gd" id="1_ybk31"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xbrib"]
+albedo_color = Color(0.3019608, 1, 1, 1)
+
+[node name="Wall" type="Node3D" unique_id=1929966937]
+script = ExtResource("1_ybk31")
+
+[node name="wall" parent="." unique_id=966754448 instance=ExtResource("1_3bf72")]
+transform = Transform3D(1, 0, 0, 0, 1.552, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="wall(Clone)" parent="wall" index="0" unique_id=1028798431]
+surface_material_override/0 = SubResource("StandardMaterial3D_xbrib")
+surface_material_override/1 = SubResource("StandardMaterial3D_xbrib")
+surface_material_override/2 = SubResource("StandardMaterial3D_xbrib")
+
+[editable path="wall"]

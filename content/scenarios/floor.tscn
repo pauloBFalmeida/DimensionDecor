@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://h8knuuv2of08"]
-
-[ext_resource type="PackedScene" uid="uid://dylkwegbdovty" path="res://assets/scenarios/kenney_furniture_kit/floorFull.glb" id="1_avn4h"]
-
-[node name="floor" unique_id=1083416672 instance=ExtResource("1_avn4h")]
-
-[node name="floorFull(Clone)" parent="." index="0" unique_id=1282839432]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
