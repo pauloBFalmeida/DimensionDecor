@@ -1,3 +1,20 @@
 [gd_scene format=3 uid="uid://ckl55iyo4fhve"]
 
+[ext_resource type="PackedScene" uid="uid://dc5yss6tuhlmk" path="res://content/scenarios/wall.tscn" id="1_vfxcp"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_smq05"]
+
 [node name="MapTest" type="Node3D" unique_id=851908584]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=558564191]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1532960335]
+shape = SubResource("WorldBoundaryShape3D_smq05")
+
+[node name="Walls" type="Node3D" parent="." unique_id=1520333280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+
+[node name="Wall" parent="Walls" unique_id=1929966937 instance=ExtResource("1_vfxcp")]
+
+[node name="Wall2" parent="Walls" unique_id=1423465292 instance=ExtResource("1_vfxcp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)

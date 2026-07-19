@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dc5yss6tuhlmk"]
+
+[ext_resource type="PackedScene" uid="uid://b2xgm8u0jqmbv" path="res://assets/scenarios/kenney_furniture_kit/wall.glb" id="1_3bf72"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uqsfu"]
+albedo_color = Color(0.3254902, 1, 1, 1)
+
+[node name="Wall" type="Node3D" unique_id=1929966937]
+
+[node name="wall" parent="." unique_id=966754448 instance=ExtResource("1_3bf72")]
+
+[node name="wall(Clone)" parent="wall" index="0" unique_id=1799634506]
+surface_material_override/1 = SubResource("StandardMaterial3D_uqsfu")
+
+[editable path="wall"]
