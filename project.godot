@@ -123,6 +123,7 @@ Menu={
 3d_physics/layer_4="Walls"
 3d_physics/layer_5="Scenary"
 3d_physics/layer_9="Player"
+3d_physics/layer_13="Tools"
 
 [physics]
 

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c1ed8jl11seix"]
+
+[ext_resource type="PackedScene" uid="uid://me585xcfk7sb" path="res://content/props/blaster_k.tscn" id="1_vfe14"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_smq05"]
+size = Vector3(0.11352539, 0.2685852, 0.42349243)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u6ok8"]
+size = Vector3(0.10961914, 0.16366577, 0.119400024)
+
+[node name="MeasureTool" type="RigidBody3D" unique_id=234688123]
+collision_layer = 4097
+collision_mask = 254
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1064849063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.072019264, -0.17182803)
+shape = SubResource("BoxShape3D_smq05")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=2076057165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.007779762, 0.009957552)
+shape = SubResource("BoxShape3D_u6ok8")
+
+[node name="BlasterK" parent="." unique_id=1107572568 instance=ExtResource("1_vfe14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08602782, -0.15140897)

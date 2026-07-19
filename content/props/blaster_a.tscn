@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://x0suvq3cf1b7"]
+
+[ext_resource type="PackedScene" uid="uid://bg0il4olqpkn8" path="res://assets/props/blaster_kit/blaster-a.glb" id="1_ygn72"]
+
+[node name="BlasterA" unique_id=884623752 instance=ExtResource("1_ygn72")]
+
+[node name="magazine" parent="blaster-a" parent_id_path=PackedInt32Array(267502216) index="0" unique_id=340932978]
+visible = false

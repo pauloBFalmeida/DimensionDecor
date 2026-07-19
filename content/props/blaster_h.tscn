@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://k72jrianck05"]
+
+[ext_resource type="PackedScene" uid="uid://c1ec3ja6xnaki" path="res://assets/props/blaster_kit/blaster-h.glb" id="1_xc5jp"]
+
+[node name="BlasterH" unique_id=1470290408 instance=ExtResource("1_xc5jp")]
