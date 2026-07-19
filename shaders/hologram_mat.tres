@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d0l2cjld11gom"]
+
+[ext_resource type="Shader" uid="uid://flhww4ij5xbw" path="res://shaders/hologram.gdshader" id="1_do4x3"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_do4x3")
+shader_parameter/hologram_color = Vector4(1, 0.7, 0.3, 1)
+shader_parameter/transparency = 0.50000002375
+shader_parameter/glitch_strength = 0.30000001425
+shader_parameter/glow_intensity = 0.4050000192375
+shader_parameter/time_factor = 0.0
+shader_parameter/noise_amount = 0.0
+shader_parameter/vertical_shift_speed = 4.7499999933364734e-08
