@@ -46,7 +46,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 
 [node name="GrowTool" parent="." unique_id=234688123 instance=ExtResource("6_5i0tg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.096737, 0.6635343, -0.63950586)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.096737, 0.9236094, -0.63950586)
 
 [node name="MeasureTool" parent="." unique_id=1023016206 instance=ExtResource("7_2a8rs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4423879, 0.69121456, -0.5429256)
