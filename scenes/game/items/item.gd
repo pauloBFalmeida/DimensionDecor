@@ -19,10 +19,10 @@ func _ready() -> void:
 	default_collision_pos = collision_shape.position
 
 func grab() -> void:
-	freeze = true
+	pass
 
 func drop() -> void:
-	freeze = false
+	pass
 
 
 func resize(size: float) -> void:

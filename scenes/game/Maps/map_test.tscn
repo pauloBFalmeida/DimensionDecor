@@ -15,7 +15,10 @@ background_mode = 2
 sky = SubResource("Sky_m6fhq")
 glow_enabled = true
 
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_smq05"]
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_u6ok8"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_m6fhq"]
+plane = Plane(0, 0, 1, 0)
 
 [node name="MapTest" type="Node3D" unique_id=851908584]
 
@@ -30,16 +33,26 @@ shadow_enabled = true
 [node name="Ground" type="StaticBody3D" parent="." unique_id=558564191]
 collision_layer = 3
 
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1532960335]
+shape = SubResource("WorldBoundaryShape3D_u6ok8")
+
 [node name="floor" parent="Ground" unique_id=1083416672 instance=ExtResource("1_m6fhq")]
 
-[node name="floor2" parent="Ground" unique_id=2019293033 instance=ExtResource("1_m6fhq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.05, 0)
+[node name="floor2" parent="Ground" unique_id=1246242182 instance=ExtResource("1_m6fhq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1532960335]
-shape = SubResource("WorldBoundaryShape3D_smq05")
+[node name="floor3" parent="Ground" unique_id=1124262762 instance=ExtResource("1_m6fhq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
 
-[node name="Walls" type="Node3D" parent="." unique_id=1520333280]
+[node name="floor4" parent="Ground" unique_id=1305017692 instance=ExtResource("1_m6fhq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 1)
+
+[node name="Walls" type="StaticBody3D" parent="." unique_id=1083739019]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+collision_layer = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls" unique_id=1361954710]
+shape = SubResource("WorldBoundaryShape3D_m6fhq")
 
 [node name="Wall" parent="Walls" unique_id=1929966937 instance=ExtResource("1_vfxcp")]
 
