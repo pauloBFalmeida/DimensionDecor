@@ -1,6 +1,7 @@
+class_name Player
 extends CharacterBody3D
 
-@onready var camera_3d: PlayerCamera = $Camera3D
+@onready var player_camera: PlayerCamera = $Camera3D
 
 @onready var ray_cast_aim: RayCast3D = $Camera3D/RayCastAim
 @export var ray_cast_grab_tool_lenght : float = 2.0
@@ -12,11 +13,15 @@ extends CharacterBody3D
 var curr_holding_tool: GameTool
 
 func _ready() -> void:
-	camera_3d.current = true
+	player_camera.current = true
 
 func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("Action"):
 		_process_action(delta)
+	elif Input.is_action_just_released("Action"):
+		if curr_holding_tool:
+			curr_holding_tool.release()
+	
 	if Input.is_action_just_pressed("Drop"):
 		drop_tool()
 
@@ -35,7 +40,7 @@ func _process_action(delta: float) -> void:
 		if obj is GameTool:
 			grab_tool(obj)
 		if obj is Item and curr_holding_tool:
-			curr_holding_tool.use(obj, delta)
+			curr_holding_tool.use(obj, delta, self)
 		
 
 

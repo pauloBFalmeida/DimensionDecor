@@ -16,10 +16,14 @@ func grab() -> void:
 	mesh.set_layer_mask_value(1,  false)
 
 func drop() -> void:
+	# release the use of the tool
+	release()
+	
+	# turn physics back on
 	freeze = false
 	mesh.set_layer_mask_value(13, false)
 	mesh.set_layer_mask_value(1,  true)
-		
+	
 	#var angle : float = randf_range(-PI/6, PI/6)
 	var angle : float = PI/6
 	if randi_range(0, 1): angle = -angle
@@ -31,4 +35,7 @@ func drop() -> void:
 	apply_torque_impulse(torque)
 
 @abstract
-func use(item: Node3D, delta: float) -> void
+func use(item: Item, delta: float, player: Player) -> void
+
+func release() -> void:
+	pass

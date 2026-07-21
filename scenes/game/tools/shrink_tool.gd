@@ -2,7 +2,7 @@ extends GameTool
 
 @export var shrink_per_sec : float = 0.003
 
-func use(item: Node3D, delta: float) -> void:
+func use(item: Item, delta: float, _player: Player) -> void:
 	var size = item.scale.x
 	size *= move_toward(1.0, 1.0 - shrink_per_sec, delta)
 	print(move_toward(1.0, 1.0 - shrink_per_sec, delta))

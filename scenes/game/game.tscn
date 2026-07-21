@@ -46,13 +46,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 
 [node name="GrowTool" parent="." unique_id=234688123 instance=ExtResource("6_5i0tg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.706718, 0.6635343, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.096737, 0.6635343, -0.63950586)
 
 [node name="MeasureTool" parent="." unique_id=1023016206 instance=ExtResource("7_2a8rs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4423879, 0.69121456, -0.5429256)
 
 [node name="MoveTool" parent="." unique_id=2080994795 instance=ExtResource("8_4j704")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0070977, 0.69121456, -0.5429256)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0070977, 0.69121456, -0.5429256)
 
 [node name="ShrinkTool" parent="." unique_id=665458944 instance=ExtResource("9_kp23o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7260115, 0.69121456, -0.5429256)

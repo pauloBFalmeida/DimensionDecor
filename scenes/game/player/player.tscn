@@ -14,8 +14,6 @@ height = 1.2
 collision_layer = 257
 collision_mask = 61438
 script = ExtResource("1_t5cse")
-ray_cast_grab_tool_lenght = null
-ray_cast_use_tool_lenght = null
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=225181056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
