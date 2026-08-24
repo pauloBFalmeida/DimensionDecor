@@ -36,8 +36,7 @@ func _process_action(delta: float) -> void:
 	ray_cast_aim.force_raycast_update()
 	if ray_cast_aim.is_colliding():
 		var obj := ray_cast_aim.get_collider()
-		print(obj)
-		if obj is GameTool:
+		if obj is GameTool and (not curr_holding_tool):
 			grab_tool(obj)
 		if obj is Item and curr_holding_tool:
 			curr_holding_tool.use(obj, delta, self)
