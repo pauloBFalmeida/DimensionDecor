@@ -9,6 +9,10 @@ var default_collision_pos: Vector3
 
 func _ready() -> void:
 	set_collision_layer_value(16, true)
+	axis_lock_angular_x = true
+	axis_lock_angular_z = true
+	
+	# -- ReScale related --
 	# get the collision shape if has one
 	for child in get_children():
 		if child is CollisionShape3D:
