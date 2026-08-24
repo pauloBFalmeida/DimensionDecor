@@ -18,12 +18,8 @@ func _ready() -> void:
 	# save the default value
 	default_collision_pos = collision_shape.position
 
-func grab() -> void:
-	pass
-
-func drop() -> void:
-	pass
-
+func get_global_center_mass() -> Vector3:
+	return collision_shape.global_position
 
 func resize(size: float) -> void:
 	var vec_size := Vector3.ONE * size

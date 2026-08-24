@@ -1,6 +1,9 @@
 extends GameTool
 
-@export var lift_force: float = 150.0
+## Spring constant (k)
+@export var stiffness: float = 100.0
+## Spring damping constant
+@export var damping: float = 65.0
 
 var is_being_carried: bool = false
 
@@ -25,8 +28,8 @@ func use(item: Item, _delta: float, player: Player) -> void:
 	item.add_child(grab_center)
 	
 	# the center of the collision shape of the item
-	grab_target.global_position = item.collision_shape.global_position
-	grab_center.global_position = item.collision_shape.global_position
+	grab_target.global_position = item.get_global_center_mass()
+	grab_center.global_position = item.get_global_center_mass()
 
 func release() -> void:
 	if not carried_obj: return
@@ -38,10 +41,22 @@ func release() -> void:
 	
 	carried_obj = null
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	if not is_being_carried: return
 	
-	var direction := grab_target.global_position - grab_center.global_position
-	direction = direction * lift_force * delta
+	_spring_force(carried_obj)
+
+func _spring_force(target: RigidBody3D) -> void:
+	var current_pos = grab_center.global_position
+	var target_pos  = grab_target.global_position
 	
-	carried_obj.apply_central_force(direction)
+	# Hooke's law for Linear springs
+	var distance     = current_pos - target_pos
+	var spring_force = -stiffness * distance 
+	
+	# Damping Force
+	var damping_force = -damping * target.linear_velocity
+	
+	# applying the forces
+	var total_force = spring_force + damping_force
+	target.apply_central_force(total_force)
