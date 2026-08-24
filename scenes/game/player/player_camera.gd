@@ -26,8 +26,12 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_rotate_camera(event.relative)
+	
 	if event.is_action_pressed("Menu"):
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	elif (Input.mouse_mode == Input.MOUSE_MODE_VISIBLE and 
+			event is InputEventMouseButton):
+		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 # Controller
 # -----------------------------------------------------------------------------
