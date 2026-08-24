@@ -5,23 +5,22 @@ extends GameTool
 ## Spring damping constant
 @export var damping: float = 65.0
 
-var is_being_carried: bool = false
+var is_item_being_carried: bool = false
 
-var carried_obj: Item
+var carried_item: Item
 
 var grab_target: Node3D
 var grab_center: Node3D
 
 func use(item: Item, _delta: float, player: Player) -> void:
 	# not first time interacting  with the object
-	if is_being_carried: return
+	if is_item_being_carried: return
 	# if it doesnt have a collisino shape
 	if not item.collision_shape: return
 	
-	carried_obj = item
-	is_being_carried = true
-	carried_obj.gravity_scale = 0.0
+	_grab_item(item)
 	
+	# create the support nodes for movement
 	grab_target = Node3D.new()
 	grab_center = Node3D.new()
 	player.player_camera.add_child(grab_target)
@@ -32,19 +31,32 @@ func use(item: Item, _delta: float, player: Player) -> void:
 	grab_center.global_position = item.get_global_center_mass()
 
 func release() -> void:
-	if not carried_obj: return
+	if not carried_item: return
 	
-	is_being_carried = false
-	carried_obj.gravity_scale = 1.0
+	_drop_item(carried_item)
+	
+	# clear the support nodes from movement
 	grab_target.queue_free()
 	grab_center.queue_free()
+
+func _grab_item(item: Item) -> void:
+	carried_item = item
+	is_item_being_carried = true
+	# item properties
+	item.gravity_scale = 0.0
+	item.axis_lock_angular_y = false
 	
-	carried_obj = null
+func _drop_item(item: Item) -> void:
+	carried_item = null
+	is_item_being_carried = false
+	# item properties
+	item.gravity_scale = 1.0
+	item.axis_lock_angular_y = true
 
 func _physics_process(_delta):
-	if not is_being_carried: return
+	if not is_item_being_carried: return
 	
-	_spring_force(carried_obj)
+	_spring_force(carried_item)
 
 func _spring_force(target: RigidBody3D) -> void:
 	var current_pos = grab_center.global_position
